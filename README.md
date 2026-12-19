@@ -2,9 +2,16 @@
 
 Лабораторные работы №4 и №5 развивают одну учебную модель. `lab4/orm-repository` содержит модели SQLAlchemy, CRUD и миграцию Alembic. `lab5/rest-api` добавляет FastAPI и прикладные правила. База SQLite работает локально, в демонстрации используются вымышленные данные.
 
+## Версии и история работ
+
+Для итогового запуска используйте ветку `main`.
+
+- ЛР4 — модели SQLite, репозиторий и Alembic. [Ветка ORM](https://github.com/FeatOZO/restaurant-order-orm-lab/tree/lab4/orm-repository) сохраняет это состояние отдельно. [PR №1](https://github.com/FeatOZO/restaurant-order-orm-lab/pull/1) [одобрен SAKARAawe](https://github.com/FeatOZO/restaurant-order-orm-lab/pull/1#pullrequestreview-6426984128) и объединён в main коммитом [c950fe1](https://github.com/FeatOZO/restaurant-order-orm-lab/commit/c950fe1f9bc9e51fac53a07495c5c3fc827253c0).
+- ЛР5 — REST API, прикладные правила, HTTP-тесты и коллекция Postman. Изменения собраны в [PR №2](https://github.com/FeatOZO/restaurant-order-orm-lab/pull/2). Результаты ручного прогона и команды приведены ниже.
+
 ## Запуск в PowerShell
 
-Требуется Python 3.11+ со SQLite 3.35+. Выполните из корня проекта в ветке `lab5/rest-api`.
+Требуется Python 3.11+ со SQLite 3.35+. Выполните из корня проекта в ветке `main` или `lab5/rest-api`.
 
 ```powershell
 python -m venv .venv
