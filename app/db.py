@@ -1,3 +1,4 @@
+from os import getenv
 from pathlib import Path
 
 from sqlalchemy import URL, create_engine, event
@@ -11,7 +12,8 @@ class Base(DeclarativeBase):
     pass
 
 
-def database_url(path: Path = DATABASE_PATH) -> URL:
+def database_url(path: Path | None = None) -> URL:
+    path = path if path is not None else Path(getenv('KPIR_SQLITE_FILE', str(DATABASE_PATH)))
     return URL.create("sqlite+pysqlite", database=str(path.resolve()))
 
 
