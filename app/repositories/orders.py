@@ -1,4 +1,6 @@
-from sqlalchemy import select
+from collections.abc import Sequence
+
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models import Order, OrderItem, OrderStatus
@@ -39,3 +41,21 @@ class OrderRepository:
         self.session.delete(order)
         self.session.flush()
         return True
+
+    def list(self, limit: int, offset: int) -> Sequence[Order]:
+        statement = (
+            select(Order).options(selectinload(Order.items))
+            .order_by(Order.id.desc()).limit(limit).offset(offset)
+        )
+        return self.session.scalars(statement).all()
+
+    def change_status_if(self, order_id: int, expected: OrderStatus, status: OrderStatus) -> bool:
+        statement = (
+            update(Order).where(Order.id == order_id, Order.status == expected)
+            .values(status=status).returning(Order.id)
+        )
+        return self.session.scalar(statement) is not None
+
+    def delete_if_status(self, order_id: int, expected: OrderStatus) -> bool:
+        statement = delete(Order).where(Order.id == order_id, Order.status == expected).returning(Order.id)
+        return self.session.scalar(statement) is not None
